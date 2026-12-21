@@ -1,4 +1,3 @@
-![Zahyr homepage](zahyrroot.png)
 <img src="zahyrroot.png" alt="Zahyr homepage" width="100%">
 # Zahyr
 
