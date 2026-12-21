@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahyr</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<style>
+:root{--ink:#090418;--teal:#19f5d0;--purple:#a84bff;--text:#f4f0ff;--mute:#b4a9d6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color:var(--text);font:14px/1.45 Archivo,"Segoe UI",sans-serif;background:var(--ink)}
+#bg,#tint,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{background:center/cover;filter:grayscale(1) contrast(1.2) brightness(.55)}
+#tint{background:linear-gradient(125deg,#3b0a86,#12062e 50%,#00776b);mix-blend-mode:color}
+#veil{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#09041844,#090418e8 80%)}
+main{position:relative;display:grid;grid-template-columns:290px minmax(0,1fr) 350px;grid-template-rows:minmax(0,1fr);gap:18px;height:100%;padding:18px}
+.col,.center{display:flex;flex-direction:column;min-height:0;gap:14px}
+.center{justify-content:center;text-align:center;overflow:auto}
+.panel{display:flex;flex-direction:column;min-height:0;flex:1;padding:16px;background:#100826d9;border:1px solid #a84bff55;border-top:2px solid var(--teal);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+h1{margin:0;font-size:clamp(60px,9vw,150px);line-height:.95;font-stretch:125%;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--teal),#fff 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #a84bff99)}
+h2{margin:0 0 8px;font-size:15px;color:var(--teal)}
+a{color:inherit;text-decoration:none}a:hover{color:var(--teal)}
+input,textarea{width:100%;font:inherit;color:var(--text);background:#090418cc;border:1px solid #a84bff66;padding:9px 12px}
+#q{font-size:18px;padding:17px 24px;border-radius:40px;border-color:var(--teal);box-shadow:0 0 28px #19f5d055,inset 0 0 18px #a84bff33;text-align:center}
+textarea{flex:1;resize:none;min-height:60px}
+button{font:inherit;cursor:pointer;color:var(--mute);background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sites a{background:#100826cc;border:1px solid #a84bff55;padding:11px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}
+.sites a:hover{border-color:var(--teal);box-shadow:0 0 18px #19f5d077}
+.sites img{display:block;width:24px;height:24px;margin:0 auto 7px}
+ul{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#a84bff transparent}
+li{display:flex;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid #a84bff33}
+li>a,li>span{flex:1;overflow-wrap:anywhere}li input{width:auto}
+#tabs{display:flex;flex-wrap:wrap;gap:14px}
+#tabs button{padding:5px 0;border-bottom:2px solid transparent}
+#tabs button[aria-pressed=true]{color:#fff;border-color:var(--teal)}
+small{display:block;color:var(--mute)}
+footer{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--mute)}
+@media(max-width:1000px),(max-height:600px){html,body{overflow:auto}main{display:flex;flex-direction:column;height:auto}.panel{height:380px;flex:none}}
+
+li{align-items:center}
+li input[type=checkbox]{appearance:none;flex:none;width:20px;height:20px;padding:0;margin:0;border:2px solid var(--purple);border-radius:6px;cursor:pointer;display:grid;place-content:center}
+li input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+li input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #090418;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.round{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #a84bff88;display:grid;place-content:center;line-height:1}
+.round:hover{background:#ff4d7d;border-color:#ff4d7d;color:#fff}
+.search{display:flex;align-items:center;gap:10px;padding:0 18px;border:1px solid var(--teal);border-radius:40px;background:#090418cc;box-shadow:0 0 28px #19f5d055}
+.search #q{flex:1;min-width:0;border:0;background:none;box-shadow:none;padding:16px 4px;text-align:left;outline:0}
+.search:focus-within{outline:2px solid var(--teal)}
+.search button,.search a,.ib{display:grid;place-content:center;width:34px;height:34px;flex:none}
+.ib{border:1px solid #a84bff88;border-radius:50%}
+.center{justify-content:safe center}
+.head{display:flex;justify-content:center;gap:12px;align-items:baseline}
+.tile{position:relative;min-width:0}.tile>a{display:block;height:100%}
+.tile .round{position:absolute;top:-8px;right:-8px;background:#ff4d7d;color:#fff;border:0}
+.topics{flex:none}.topics a{display:block;padding:13px 0;border-bottom:1px solid #a84bff44;font-size:17px}
+dialog{background:#100826;color:var(--text);border:1px solid var(--purple);width:320px;padding:20px}
+dialog input{margin-bottom:10px}dialog::backdrop{background:#000a}
+body.light{--ink:#f3f1fb;--text:#1b1140;--mute:#564b80;--teal:#007f70;--purple:#7a24d6}
+.light #bg{opacity:.3;filter:grayscale(1)}.light #veil{background:#f7f5ffb8}.light #fx{filter:brightness(.6)}
+.light .panel,.light .sites a,.light dialog{background:#ffffffe6}
+.light input,.light textarea,.light .search{background:#fff}.light .search #q{background:none}
+.light h1{background-image:linear-gradient(90deg,#007f70,#1b1140 45%,#7a24d6);filter:none}
+.light .search{box-shadow:0 4px 24px #7a24d633}
+
+.center{padding:4px 12px;overflow-x:hidden;scrollbar-width:none}.center::-webkit-scrollbar{display:none}
+.center>*{flex:none}
+h1{font-size:clamp(56px,min(9vw,16vh),150px)}
+.search,.search:focus-within{outline:0;border:2px solid var(--teal)}
+.search:focus-within{box-shadow:0 0 22px #19f5d088}
+.search #q:focus,.search #q:focus-visible{outline:0;border:0}
+.tile .round{top:3px;right:3px;width:20px;height:20px}
+#tabs button[aria-pressed=true]{color:var(--text)}
+.light #tint{background:linear-gradient(125deg,#e4d4ff,#f7f5ff 50%,#c5f5ea);mix-blend-mode:normal;opacity:.82}
+.light #veil{background:radial-gradient(ellipse at 50% 42%,#ffffff33,#f3f1fbaa 80%)}
+.light .panel{border-color:#7a24d655;border-top-color:var(--teal);box-shadow:none}
+.light .sites a,.light .ib,.light .round{border-color:#7a24d655}
+.light .ib{background:#fff;color:var(--text)}
+.light .sites a:hover{border-color:var(--teal)}
+.light .tile .round{color:#fff;background:#d92d5c}
+.light li{border-color:#7a24d633}
+.light ul{scrollbar-color:#7a24d6 transparent}
+h1{line-height:1.2;padding-bottom:.08em}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="tint"></div><div id="veil"></div><canvas id="fx"></canvas>
+<main>
+<div class="col">
+<section class="panel"><h2>Tasks</h2><form id="tf"><input id="ti" placeholder="Add a task" required></form><ul id="todos"></ul></section>
+<section class="panel"><h2>Notes</h2><textarea id="notes" placeholder="Write anything, it saves itself"></textarea></section>
+</div>
+<div class="center">
+<h1>Zahyr_root</h1>
+<form id="sf" class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Search Google or type a website" aria-label="Search Google or type a website" autofocus><a href="https://www.google.com/?olud" title="Search by image with Google Lens" aria-label="Search by image with Google Lens"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2"/><circle cx="12" cy="12" r="3.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg></a></form>
+<section><div class="head"><h2>Sites</h2><button type="button" id="edit">Edit</button></div><div id="tools" class="sites"></div></section>
+<section><h2>Recently visited</h2><div id="recent" class="sites"></div></section>
+<footer><button id="next" class="ib" title="Change background" aria-label="Change background"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></button><button id="theme" class="ib" title="Light or dark" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button><a id="credit" target="_blank" rel="noopener"></a></footer>
+</div>
+<div class="col"><section class="panel" aria-label="News"><div id="tabs"></div><ul id="news" aria-live="polite"></ul></section></div>
+</main>
+<dialog id="dlg"><form id="df"><h2 id="dh"></h2><input id="dn" placeholder="Name" aria-label="Name" required><input id="du" placeholder="Website address" aria-label="Website address" required><button type="submit">Save</button> &nbsp; <button type="button" id="dc">Cancel</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+const safe=u=>/^https?:/i.test(u)?u:'#';
+const host=u=>{try{return new URL(u).hostname.replace('www.','')}catch{return u}};
+
+const tools=[['GitHub','https://github.com'],['VirusTotal','https://www.virustotal.com'],['AbuseIPDB','https://www.abuseipdb.com'],['CyberChef','https://gchq.github.io/CyberChef/'],['MITRE ATT&CK','https://attack.mitre.org'],['Shodan','https://www.shodan.io'],['Claude','https://claude.ai'],['ChatGPT','https://chatgpt.com'],['Hugging Face','https://huggingface.co'],['PromptForge','https://swift-sign-prompt-lab.lovable.app']];
+let recent=load('recent',[]).slice(0,5);
+function visit(name,url){recent=[[name,url],...recent.filter(r=>r[1]!==url)].slice(0,5);save('recent',recent);drawRecent()}
+function tile([name,url]){const a=el('a',{href:safe(url),title:url});const i=el('img',{src:'https://www.google.com/s2/favicons?sz=64&domain='+host(url),alt:''});a.append(i,name);a.onclick=()=>visit(name,url);return a}
+function drawRecent(){$('recent').replaceChildren(...(recent.length?recent.map(tile):[el('a',{textContent:'Sites you open here appear in this row'})]))}
+let sites=load('sites',tools),editing=false,at=-1;
+function openDlg(i){at=i;$('dh').textContent=i<0?'Add site':'Edit site';$('dn').value=i<0?'':sites[i][0];$('du').value=i<0?'':sites[i][1];$('dlg').showModal()}
+function drawSites(){const items=sites.map((x,i)=>{const w=el('div',{className:'tile'}),a=tile(x);w.append(a);if(editing){a.onclick=e=>{e.preventDefault();openDlg(i)};const d=el('button',{type:'button',className:'round',textContent:'×',ariaLabel:'Remove '+x[0]});d.onclick=()=>{sites.splice(i,1);save('sites',sites);drawSites()};w.append(d)}return w});
+const add=el('div',{className:'tile'}),b=el('a',{href:'#',textContent:'+ Add site'});b.onclick=e=>{e.preventDefault();openDlg(-1)};add.append(b);$('tools').replaceChildren(...items,add)}
+$('edit').onclick=()=>{editing=!editing;$('edit').textContent=editing?'Done':'Edit';drawSites()};
+$('dc').onclick=()=>$('dlg').close();
+$('df').onsubmit=e=>{e.preventDefault();let u=$('du').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;const x=[$('dn').value.trim(),u];at<0?sites.push(x):sites[at]=x;save('sites',sites);$('dlg').close();drawSites()};
+drawSites();
+if(load('light',false))document.body.classList.add('light');
+$('theme').onclick=()=>save('light',document.body.classList.toggle('light'));
+$('sf').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;
+const isSite=/^(https?:\/\/)?[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(v);
+const url=isSite?(/^https?:/i.test(v)?v:'https://'+v):'https://www.google.com/search?q='+encodeURIComponent(v);
+if(isSite)visit(host(url),url);location.href=url};
+
+let todos=load('todos',[]);
+function drawTodos(){$('todos').replaceChildren(...todos.map((t,n)=>{const li=el('li'),c=el('input',{type:'checkbox',ariaLabel:'Finish task'}),x=el('span',{textContent:t.text});if(t.done)x.style.textDecoration='line-through';c.checked=t.done;c.onchange=()=>{t.done=c.checked;save('todos',todos);drawTodos()};const d=el('button',{textContent:'×',className:'round',type:'button',ariaLabel:'Delete task'});d.onclick=()=>{todos.splice(n,1);save('todos',todos);drawTodos()};li.append(c,x,d);return li}))}
+$('tf').onsubmit=e=>{e.preventDefault();todos.push({text:$('ti').value,done:false});save('todos',todos);drawTodos();e.target.reset()};
+$('notes').value=load('notes','');$('notes').oninput=e=>save('notes',e.target.value);
+
+let photos=[];
+function paint(){if(!photos.length)return;const p=photos[Math.random()*photos.length|0],img=new Image();img.onload=()=>{$('bg').style.backgroundImage=`url("${p.thumburl}")`;const who=new DOMParser().parseFromString(p.extmetadata?.Artist?.value||'Unknown','text/html').body.textContent.trim();$('credit').textContent='Photo: '+who+', '+(p.extmetadata?.LicenseShortName?.value||'')+', Wikimedia Commons';$('credit').href=p.descriptionurl};img.src=p.thumburl}
+async function photosFor(){const topics=['server racks','data center','circuit board macro','network cables switch','fiber optic'];
+const q=topics[Math.random()*topics.length|0];
+try{const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1920');
+photos=Object.values((await r.json()).query.pages).map(p=>p.imageinfo[0]).filter(i=>i.width>=1600&&i.width>i.height*1.3);paint()}catch{}}
+$('next').onclick=()=>photos.length>1?paint():photosFor();
+
+drawRecent();drawTodos();photosFor();
+
+const cv=$('fx'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,pts,mode=Math.random()*3|0;
+function scene(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:mode?90:420},(_,i)=>({x:Math.random(),y:Math.random(),v:.3+Math.random(),c:i%2?'#19f5d0':'#a84bff'}))}
+function frame(t){t/=1000;g.clearRect(0,0,W,H);g.globalAlpha=.65;g.lineWidth=1;
+pts.forEach((p,i)=>{g.fillStyle=g.strokeStyle=p.c;
+if(mode===0){const y=1-2*(i+.5)/pts.length,r=Math.sqrt(1-y*y),a=i*2.4+t*.12,R=Math.min(W,H)*.48,z=Math.sin(a)*r;g.globalAlpha=.25+(z+1)*.3;g.fillRect(W/2+Math.cos(a)*r*R,H/2+y*R,2.5,2.5)}
+else if(mode===1){const x=p.x*W,y=(p.y*H+t*p.v*18)%H;g.beginPath();g.arc(x,y,2,0,7);g.fill();for(const q of pts.slice(i+1)){const qx=q.x*W,qy=(q.y*H+t*q.v*18)%H;if(Math.hypot(x-qx,y-qy)<130){g.beginPath();g.moveTo(x,y);g.lineTo(qx,qy);g.stroke()}}}
+else{const x=Math.round(p.x*W/40)*40,y=Math.round(p.y*H/40)*40,m=x+(i%2?120:-120);g.globalAlpha=.3;g.beginPath();g.moveTo(x,0);g.lineTo(x,y);g.lineTo(m,y+120);g.lineTo(m,H);g.stroke();g.globalAlpha=1;g.shadowColor=p.c;g.shadowBlur=12;g.fillRect(x-2,(t*p.v*90+p.y*H)%(y||1),4,14);g.shadowBlur=0}});
+if(!still)requestAnimationFrame(frame)}
+scene();requestAnimationFrame(frame);onresize=()=>{scene();if(still)requestAnimationFrame(frame)};
+$('next').onclick=()=>{mode=(mode+1)%3;scene();if(still)requestAnimationFrame(frame);photos.length?paint():photosFor()};
+const hn=q=>'https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=14&numericFilters=points%3E15&query='+q;
+const stories=d=>d.hits.map(h=>[h.title,h.url||'https://news.ycombinator.com/item?id='+h.objectID,h.created_at.slice(0,10)]);
+const feeds={AI:[hn('AI'),stories],Security:[hn('security'),stories],Tech:['https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=14',stories],
+'Exploited CVEs':['https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json',d=>d.vulnerabilities.sort((a,b)=>b.dateAdded.localeCompare(a.dateAdded)).slice(0,14).map(v=>[v.cveID+': '+v.vulnerabilityName,'https://nvd.nist.gov/vuln/detail/'+v.cveID,'Added '+v.dateAdded])]};
+let current;
+async function show(name){current=name;for(const b of $('tabs').children)b.ariaPressed=b.textContent===name;
+const msg=t=>$('news').replaceChildren(el('li',{textContent:t}));msg('Loading…');
+try{const [url,parse]=feeds[name],r=await fetch(url);if(!r.ok)throw 0;const items=parse(await r.json());if(current!==name)return;
+$('news').replaceChildren(...items.map(([t,u,m])=>{const li=el('li'),x=el('span'),a=el('a',{textContent:t,href:safe(u),target:'_blank',rel:'noopener'});a.onclick=()=>visit(host(u),u);x.append(a,el('small',{textContent:host(u)+', '+m}));li.append(x);return li}))}
+catch{if(current===name)msg('Feed did not load. Check your connection and select the tab again.')}}
+for(const n of Object.keys(feeds)){const b=el('button',{type:'button',textContent:n});b.onclick=()=>show(n);$('tabs').append(b)}
+show('AI');
+</script>
+</body>
+</html>
